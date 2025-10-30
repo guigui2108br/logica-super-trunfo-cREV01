@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAXN 100
+
+typedef struct {
+    char nome[101];
+    int attr[4]; // 0: força, 1: velocidade, 2: inteligência, 3: resistência
+    int trunfo;  // 1 se for trunfo, 0 caso contrário
+} Carta;
+
+void read_line_trim(char *buf, int size) {
+    // Lê uma linha com fgets e remove o '\n'
+    if (fgets(buf, size, stdin) == NULL) {
+        buf[0] = '\0';
+        return;
+    }
+    size_t len = strlen(buf);
+    if (len > 0 && buf[len-1] == '\n') buf[len-1] = '\0';
+}
+
+int main() {
+    Carta A, B;
+    // Ler Carta A
+    read_line_trim(A.nome, sizeof(A.nome));
+    if (A.nome[0] == '\0') { /* caso fgets anterior leia apenas newline, tenta de novo */
+        read_line_trim(A.nome, sizeof(A.nome));
+    }
+    if (scanf("%d %d %d %d", &A.attr[0], &A.attr[1], &A.attr[2], &A.attr[3]) != 4) return 0;
+    if (scanf("%d", &A.trunfo) != 1) return 0;
+    getchar(); // consome newline restante
+
+    // Ler Carta B
+    read_line_trim(B.nome, sizeof(B.nome));
+    if (B.nome[0] == '\0') {
+        read_line_trim(B.nome, sizeof(B.nome));
+    }
+    if (scanf("%d %d %d %d", &B.attr[0], &B.attr[1], &B.attr[2], &B.attr[3]) != 4) return 0;
+    if (scanf("%d", &B.trunfo) != 1) return 0;
+    int k;
+    if (scanf("%d", &k) != 1) return 0;
+    // k vem em 1..4, converte para índice 0..3
+    if (k < 1 || k > 4) {
+        printf("Entrada invalida (atributo deve ser 1-4)\n");
+        return 0;
+    }
+    int idx = k - 1;
+
+    // Regras de resolução
+    if (A.trunfo == 1 && B.trunfo == 0) {
+        printf("VENCE A\n");
+        return 0;
+    } else if (B.trunfo == 1 && A.trunfo == 0) {
+        printf("VENCE B\n");
+        return 0;
+    } else if (A.trunfo == 1 && B.trunfo == 1) {
+        // Caso raro: ambos trunfo -> comparar atributo
+        if (A.attr[idx] > B.attr[idx]) printf("VENCE A\n");
+        else if (A.attr[idx] < B.attr[idx]) printf("VENCE B\n");
+        else printf("EMPATE\n");
+        return 0;
+    }
+
+    // Nenhum é trunfo -> comparar atributo escolhido
+    if (A.attr[idx] > B.attr[idx]) printf("VENCE A\n");
+    else if (A.attr[idx] < B.attr[idx]) printf("VENCE B\n");
+    else printf("EMPATE\n");
+
+    return 0;
+}
