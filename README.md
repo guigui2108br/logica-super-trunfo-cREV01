@@ -1,0 +1,2 @@
+# logica-super-trunfo-cREV01
+DESAFIO LOGICA SUPER TRUNFO ESTÁCIO 
